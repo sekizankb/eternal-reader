@@ -1,15 +1,14 @@
 html{
     scroll-behavior:smooth;
+    -webkit-text-size-adjust:100%;
 }
 
 body{
 
     margin:0;
-
     padding:0;
 
     background:#ffffff;
-
     color:#222;
 
     font-family:
@@ -18,8 +17,10 @@ body{
     serif;
 
     font-size:24px;
-
     line-height:2;
+
+    overflow-wrap:break-word;
+    word-break:break-word;
 
 }
 
@@ -29,15 +30,21 @@ main{
 
     margin:auto;
 
-    padding:50px 28px 220px;
+    padding:
+        50px
+        28px
+        calc(320px + env(safe-area-inset-bottom));
 
 }
 
 img{
 
     max-width:100%;
-
     height:auto;
+
+    display:block;
+
+    margin:auto;
 
 }
 
@@ -47,9 +54,14 @@ p{
 
 }
 
-h1,h2,h3,h4{
+h1,
+h2,
+h3,
+h4{
 
     margin:2em 0 1em;
+
+    line-height:1.5;
 
 }
 
@@ -63,6 +75,17 @@ table{
 
     max-width:100%;
 
+    display:block;
+
+    overflow-x:auto;
+
+}
+
+pre,
+code{
+
+    white-space:pre-wrap;
+
 }
 
 @media(max-width:900px){
@@ -71,13 +94,16 @@ body{
 
     font-size:25px;
 
-    line-height:2.05;
+    line-height:2.08;
 
 }
 
 main{
 
-    padding:26px 18px 260px;
+    padding:
+        26px
+        18px
+        calc(360px + env(safe-area-inset-bottom));
 
 }
 
