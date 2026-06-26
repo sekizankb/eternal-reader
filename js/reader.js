@@ -15,6 +15,12 @@ const Reader = {
 
         this.chapters = chapters;
 
+        if (typeof ReaderUI !== "undefined") {
+
+            ReaderUI.init();
+
+        }
+
     },
 
     open(index) {
@@ -56,7 +62,7 @@ const Reader = {
 
         const body = doc.body;
 
-        body.style.paddingBottom = "260px";
+        body.style.paddingBottom = "140px";
         body.style.fontSize = Storage.getFont() + "px";
         body.style.lineHeight = "2";
         body.style.maxWidth = "900px";
@@ -97,6 +103,12 @@ const Reader = {
             this.scrollHandler,
             { passive: true }
         );
+
+        if (typeof ReaderUI !== "undefined") {
+
+            ReaderUI.bind(win);
+
+        }
 
     },
 
