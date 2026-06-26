@@ -4,7 +4,10 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1">
 
 <title>Eternal Tale</title>
 
@@ -14,48 +17,74 @@
 
 <body>
 
-<button id="menuButton">☰</button>
+<button id="menuButton">
+☰
+</button>
 
 <div id="overlay"></div>
 
 <div class="container">
 
-    <aside class="sidebar" id="sidebar">
+<aside
+id="sidebar"
+class="sidebar">
 
-        <h1>Eternal Tale</h1>
+<h1>Eternal Tale</h1>
 
-        <input
-            type="text"
-            id="search"
-            placeholder="Bölüm ara..."
-        >
+<input
+id="search"
+type="text"
+placeholder="Bölüm Ara">
 
-        <div id="chapterList"></div>
-
-    </aside>
-
-    <main class="content">
-
-        <div class="topbar">
-
-            <button id="prevButton">◀ Önceki</button>
-
-            <div id="chapterTitle"></div>
-
-            <button id="nextButton">Sonraki ▶</button>
-
-        </div>
-
-        <iframe
-            id="reader"
-            src="">
-        </iframe>
-
-    </main>
+<div id="chapterList">
 
 </div>
 
-<script src="script.js"></script>
+</aside>
+
+<main class="content">
+
+<div class="topbar">
+
+<button id="prevButton">
+
+◀
+
+</button>
+
+<div id="chapterTitle">
+
+Yükleniyor...
+
+</div>
+
+<button id="nextButton">
+
+▶
+
+</button>
+
+</div>
+
+<iframe
+id="reader"
+loading="eager">
+
+</iframe>
+
+</main>
+
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/search.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
 
 </body>
 

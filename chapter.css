@@ -1,0 +1,84 @@
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    margin:0;
+
+    padding:0;
+
+    background:#ffffff;
+
+    color:#222;
+
+    font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+    font-size:24px;
+
+    line-height:2;
+
+}
+
+main{
+
+    max-width:900px;
+
+    margin:auto;
+
+    padding:50px 28px 220px;
+
+}
+
+img{
+
+    max-width:100%;
+
+    height:auto;
+
+}
+
+p{
+
+    margin:0 0 1.4em;
+
+}
+
+h1,h2,h3,h4{
+
+    margin:2em 0 1em;
+
+}
+
+hr{
+
+    margin:2em 0;
+
+}
+
+table{
+
+    max-width:100%;
+
+}
+
+@media(max-width:900px){
+
+body{
+
+    font-size:25px;
+
+    line-height:2.05;
+
+}
+
+main{
+
+    padding:26px 18px 260px;
+
+}
+
+}
