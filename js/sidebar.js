@@ -37,12 +37,23 @@ const Sidebar = {
         this.chapters.forEach((chapter, index) => {
 
             const item = document.createElement("div");
-
             item.className = "chapter";
-
-            item.textContent = chapter.title;
-
             item.dataset.index = index;
+
+            const title = document.createElement("div");
+            title.className = "chapter-title";
+            title.textContent = chapter.title;
+
+            const info = document.createElement("div");
+            info.className = "chapter-info";
+
+            const words = Number(chapter.words || 0).toLocaleString();
+            const minutes = Number(chapter.minutes || 1);
+
+            info.textContent = `${words} words • ${minutes} min`;
+
+            item.appendChild(title);
+            item.appendChild(info);
 
             item.addEventListener("click", () => {
 
@@ -103,7 +114,6 @@ const Sidebar = {
         current.scrollIntoView({
 
             block: "nearest",
-
             behavior: "smooth"
 
         });

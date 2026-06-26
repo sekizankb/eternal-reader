@@ -5,23 +5,52 @@
 
 <meta charset="UTF-8">
 
-<meta
-name="viewport"
-content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>Eternal Tale</title>
 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="settings.css">
 
 </head>
 
 <body>
 
-<button id="menuButton">
-☰
-</button>
+<button id="menuButton">☰</button>
 
 <div id="overlay"></div>
+
+<div id="settingsOverlay"></div>
+
+<div id="settingsPanel">
+
+<h2>Okuma Ayarları</h2>
+
+<div class="setting">
+
+<span>🌙 Gece Modu</span>
+
+<div id="themeSwitch" class="switch"></div>
+
+</div>
+
+<div class="setting">
+
+<span>🔤 Yazı Boyutu</span>
+
+<div>
+
+<button id="fontMinus">A−</button>
+
+<span id="fontValue">24 px</span>
+
+<button id="fontPlus">A+</button>
+
+</div>
+
+</div>
+
+</div>
 
 <div class="container">
 
@@ -36,9 +65,7 @@ id="search"
 type="text"
 placeholder="Bölüm Ara">
 
-<div id="chapterList">
-
-</div>
+<div id="chapterList"></div>
 
 </aside>
 
@@ -46,11 +73,11 @@ placeholder="Bölüm Ara">
 
 <div class="topbar">
 
-<button id="prevButton">
+<div class="topbar-left">
 
-◀
+<button id="prevButton">◀</button>
 
-</button>
+</div>
 
 <div id="chapterTitle">
 
@@ -58,11 +85,13 @@ Yükleniyor...
 
 </div>
 
-<button id="nextButton">
+<div class="topbar-right">
 
-▶
+<button id="settingsButton">⚙</button>
 
-</button>
+<button id="nextButton">▶</button>
+
+</div>
 
 </div>
 

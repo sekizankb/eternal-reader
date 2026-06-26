@@ -15,13 +15,40 @@ files = [
     if f.lower().endswith((".xhtml", ".html"))
 ]
 
+
 def chapter_number(filename):
-    m = re.search(r"chapter\s+(\d+)", filename, re.IGNORECASE)
-    if m:
-        return int(m.group(1))
+    match = re.search(r"chapter\s+(\d+)", filename, re.IGNORECASE)
+    if match:
+        return int(match.group(1))
     return 999999
 
+
 files.sort(key=chapter_number)
+
+
+def clean_text(body):
+
+    soup = BeautifulSoup(str(body), "lxml")
+
+    for tag in soup(["script", "style"]):
+        tag.decompose()
+
+    text = soup.get_text(" ", strip=True)
+
+    text = re.sub(r"\s+", " ", text)
+
+    return text
+
+
+def count_words(text):
+
+    return len(re.findall(r"\b[\w'-]+\b", text))
+
+
+def reading_minutes(words):
+
+    return max(1, round(words / 200))
+
 
 for index, filename in enumerate(files, start=1):
 
@@ -33,8 +60,14 @@ for index, filename in enumerate(files, start=1):
     body = soup.body
 
     if body is None:
-        print("Body bulunamadı:", filename)
+        print(f"Body bulunamadı: {filename}")
         continue
+
+    text = clean_text(body)
+
+    words = count_words(text)
+
+    minutes = reading_minutes(words)
 
     content = body.decode_contents()
 
@@ -78,8 +111,15 @@ for index, filename in enumerate(files, start=1):
         out.write(html)
 
     chapters.append({
+
         "title": os.path.splitext(filename)[0],
-        "file": output_name
+
+        "file": output_name,
+
+        "words": words,
+
+        "minutes": minutes
+
     })
 
 with open(
@@ -87,6 +127,7 @@ with open(
     "w",
     encoding="utf-8"
 ) as out:
+
     json.dump(
         chapters,
         out,
@@ -95,7 +136,7 @@ with open(
     )
 
 print("=" * 40)
-print(f"Toplam {len(chapters)} bölüm dönüştürüldü.")
-print("web_chapters klasörü oluşturuldu.")
+print(f"Toplam {len(chapters)} bölüm işlendi.")
+print("web_chapters güncellendi.")
 print("chapters.json güncellendi.")
 print("=" * 40)

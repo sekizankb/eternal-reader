@@ -56,13 +56,39 @@ const Storage = {
 
     saveFont(size) {
 
+        size = Math.max(16, Math.min(40, Number(size)));
+
         save(this.keys.font, size);
 
     },
 
     getFont() {
 
-        return load(this.keys.font, 24);
+        let size = Number(load(this.keys.font, 24));
+
+        if (isNaN(size)) size = 24;
+
+        return Math.max(16, Math.min(40, size));
+
+    },
+
+    increaseFont() {
+
+        const size = this.getFont() + 2;
+
+        this.saveFont(size);
+
+        return this.getFont();
+
+    },
+
+    decreaseFont() {
+
+        const size = this.getFont() - 2;
+
+        this.saveFont(size);
+
+        return this.getFont();
 
     },
 

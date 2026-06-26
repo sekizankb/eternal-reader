@@ -100,7 +100,44 @@ const Reader = {
 
     },
 
+    applyFontSize() {
+
+        const doc =
+            this.iframe.contentDocument ||
+            this.iframe.contentWindow.document;
+
+        if (!doc) return;
+
+        doc.body.style.fontSize =
+            Storage.getFont() + "px";
+
+    },
+
+    increaseFont() {
+
+        Storage.increaseFont();
+
+        this.applyFontSize();
+
+    },
+
+    decreaseFont() {
+
+        Storage.decreaseFont();
+
+        this.applyFontSize();
+
+    },
+
     highlight(index) {
+
+        if (typeof Sidebar.highlight === "function") {
+
+            Sidebar.highlight(index);
+
+            return;
+
+        }
 
         $$(".chapter").forEach((item, i) => {
 

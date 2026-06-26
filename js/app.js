@@ -8,6 +8,69 @@ async function loadChapters() {
 
 }
 
+function setupSettings() {
+
+    const panel = document.getElementById("settingsPanel");
+    const overlay = document.getElementById("settingsOverlay");
+
+    const openButton = document.getElementById("settingsButton");
+
+    const plus = document.getElementById("fontPlus");
+    const minus = document.getElementById("fontMinus");
+
+    const value = document.getElementById("fontValue");
+
+    function updateFontLabel() {
+
+        value.textContent = Storage.getFont() + " px";
+
+    }
+
+    updateFontLabel();
+
+    openButton.addEventListener("click", () => {
+
+        panel.classList.add("show");
+        overlay.classList.add("show");
+
+    });
+
+    overlay.addEventListener("click", () => {
+
+        panel.classList.remove("show");
+        overlay.classList.remove("show");
+
+    });
+
+    plus.addEventListener("click", () => {
+
+        Reader.increaseFont();
+
+        updateFontLabel();
+
+    });
+
+    minus.addEventListener("click", () => {
+
+        Reader.decreaseFont();
+
+        updateFontLabel();
+
+    });
+
+    document.addEventListener("keydown", e => {
+
+        if (e.key === "Escape") {
+
+            panel.classList.remove("show");
+            overlay.classList.remove("show");
+
+        }
+
+    });
+
+}
+
 async function start() {
 
     await loadChapters();
@@ -23,6 +86,8 @@ async function start() {
     Mobile.init();
 
     Theme.init();
+
+    setupSettings();
 
     const last = Storage.getChapter();
 
@@ -53,9 +118,6 @@ async function start() {
 }
 
 window.addEventListener(
-
     "DOMContentLoaded",
-
     start
-
 );
