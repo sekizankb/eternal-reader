@@ -2,60 +2,189 @@ const chapterList = document.getElementById("chapterList");
 const reader = document.getElementById("reader");
 const search = document.getElementById("search");
 
+const chapterTitle = document.getElementById("chapterTitle");
+
+const prevButton = document.getElementById("prevButton");
+const nextButton = document.getElementById("nextButton");
+
+const menuButton = document.getElementById("menuButton");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
 let chapters = [];
+let currentIndex = 0;
 
 fetch("chapters.json")
-  .then(r => r.json())
-  .then(data => {
+.then(r => r.json())
+.then(data => {
+
     chapters = data;
-    render(data);
-  });
 
-function render(list) {
+    if(typeof chapters[0] === "string"){
+        chapters = chapters.map(name => ({
+            title: name
+                .replace(".xhtml","")
+                .replace(".html",""),
+            file: name
+        }));
+    }
 
-  chapterList.innerHTML = "";
+    renderList(chapters);
 
-  list.forEach(file => {
+    let last = localStorage.getItem("lastChapter");
 
-    const div = document.createElement("div");
+    if(last){
 
-    div.className = "chapter";
+        let index = chapters.findIndex(c => c.file === last);
 
-    div.textContent = file
-      .replace(".xhtml","")
-      .replace(".html","");
+        if(index !== -1){
+            openChapter(index);
+            return;
+        }
 
-    div.onclick = () => {
-      reader.src = "chapters/" + encodeURIComponent(file);
-      localStorage.setItem("lastChapter", file);
-    };
+    }
 
-    chapterList.appendChild(div);
+    openChapter(0);
 
-  });
+});
 
-  const last = localStorage.getItem("lastChapter");
+function renderList(list){
 
-  if(last){
+    chapterList.innerHTML = "";
 
-      reader.src="chapters/"+encodeURIComponent(last);
+    list.forEach(ch=>{
 
-  }
+        let realIndex = chapters.findIndex(c=>c.file===ch.file);
+
+        let div = document.createElement("div");
+
+        div.className="chapter";
+
+        if(realIndex===currentIndex)
+            div.classList.add("active");
+
+        div.innerText=ch.title;
+
+        div.onclick=()=>{
+
+            openChapter(realIndex);
+
+        };
+
+        chapterList.appendChild(div);
+
+    });
 
 }
 
-search.addEventListener("input",e=>{
+function openChapter(index){
 
-    const q=e.target.value.toLowerCase();
+    if(index<0) return;
 
-    render(
+    if(index>=chapters.length) return;
 
-        chapters.filter(c=>
+    currentIndex=index;
 
-            c.toLowerCase().includes(q)
+    reader.src="chapters/"+encodeURIComponent(chapters[index].file);
 
-        )
+    chapterTitle.innerText=chapters[index].title;
 
+    localStorage.setItem("lastChapter",chapters[index].file);
+
+    renderList(filterList());
+
+    closeMenu();
+
+}
+
+function filterList(){
+
+    const q=search.value.toLowerCase();
+
+    if(q==="") return chapters;
+
+    return chapters.filter(c=>
+        c.title.toLowerCase().includes(q)
     );
+
+}
+
+search.oninput=()=>{
+
+    renderList(filterList());
+
+}
+
+prevButton.onclick=()=>{
+
+    openChapter(currentIndex-1);
+
+}
+
+nextButton.onclick=()=>{
+
+    openChapter(currentIndex+1);
+
+}
+
+function openMenu(){
+
+    sidebar.classList.add("open");
+
+    overlay.classList.add("show");
+
+}
+
+function closeMenu(){
+
+    sidebar.classList.remove("open");
+
+    overlay.classList.remove("show");
+
+}
+
+menuButton.onclick=()=>{
+
+    if(sidebar.classList.contains("open")){
+
+        closeMenu();
+
+    }else{
+
+        openMenu();
+
+    }
+
+}
+
+overlay.onclick=closeMenu;
+
+/* Swipe */
+
+let startX=0;
+
+document.addEventListener("touchstart",(e)=>{
+
+    startX=e.touches[0].clientX;
+
+});
+
+document.addEventListener("touchend",(e)=>{
+
+    let endX=e.changedTouches[0].clientX;
+
+    let diff=endX-startX;
+
+    if(diff>80){
+
+        openMenu();
+
+    }
+
+    if(diff<-80){
+
+        closeMenu();
+
+    }
 
 });

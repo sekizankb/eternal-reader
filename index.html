@@ -1,44 +1,62 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Immersive Novel Reader</title>
 
-    <link rel="stylesheet" href="style.css">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Eternal Tale</title>
+
+<link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
+<button id="menuButton">☰</button>
+
+<div id="overlay"></div>
+
 <div class="container">
 
-    <div class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
-        <h2>Eternal Tale</h2>
+        <h1>Eternal Tale</h1>
 
         <input
-            id="search"
             type="text"
-            placeholder="Bölüm Ara..."
+            id="search"
+            placeholder="Bölüm ara..."
         >
 
         <div id="chapterList"></div>
 
-    </div>
+    </aside>
 
-    <div class="content">
+    <main class="content">
+
+        <div class="topbar">
+
+            <button id="prevButton">◀ Önceki</button>
+
+            <div id="chapterTitle"></div>
+
+            <button id="nextButton">Sonraki ▶</button>
+
+        </div>
 
         <iframe
             id="reader"
-            src=""
-            frameborder="0">
+            src="">
         </iframe>
 
-    </div>
+    </main>
 
 </div>
 
 <script src="script.js"></script>
 
 </body>
+
 </html>

@@ -3,10 +3,11 @@ import json
 
 chapters_dir = "chapters"
 
-files = [
-    f for f in os.listdir(chapters_dir)
-    if f.lower().endswith((".xhtml", ".html"))
-]
+files = []
+
+for f in os.listdir(chapters_dir):
+    if f.lower().endswith((".xhtml", ".html")):
+        files.append(f)
 
 def chapter_number(name):
     try:
@@ -18,8 +19,15 @@ def chapter_number(name):
 
 files.sort(key=chapter_number)
 
-with open("chapters.json", "w", encoding="utf-8") as f:
-    json.dump(files, f, ensure_ascii=False, indent=2)
+output = []
 
-print(f"{len(files)} bölüm bulundu.")
-print("chapters.json oluşturuldu.")
+for f in files:
+    output.append({
+        "title": os.path.splitext(f)[0],
+        "file": f
+    })
+
+with open("chapters.json","w",encoding="utf-8") as fp:
+    json.dump(output,fp,ensure_ascii=False,indent=4)
+
+print(f"{len(output)} bölüm oluşturuldu.")
