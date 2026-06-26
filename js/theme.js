@@ -22,6 +22,12 @@ const Theme = {
 
         this.switchButton.addEventListener("click", () => {
 
+            if (typeof ReaderUI !== "undefined") {
+
+                ReaderUI.show();
+
+            }
+
             this.toggle();
 
         });
@@ -30,15 +36,11 @@ const Theme = {
 
     toggle() {
 
-        if (this.current === "light") {
-
-            this.apply("dark");
-
-        } else {
-
-            this.apply("light");
-
-        }
+        this.apply(
+            this.current === "light"
+                ? "dark"
+                : "light"
+        );
 
     },
 
@@ -108,35 +110,29 @@ const Theme = {
 
             const body = doc.body;
 
-            if (this.current === "dark") {
+            body.style.background =
+                this.current === "dark"
+                    ? "#111111"
+                    : "#ffffff";
 
-                body.style.background = "#111111";
-                body.style.color = "#efefef";
+            body.style.color =
+                this.current === "dark"
+                    ? "#efefef"
+                    : "#222222";
 
-                doc.querySelectorAll("a").forEach(a => {
+            body.style.transition =
+                "background .2s,color .2s";
 
-                    a.style.color = "#6ab4ff";
+            doc.querySelectorAll("a").forEach(a => {
 
-                });
+                a.style.color =
+                    this.current === "dark"
+                        ? "#6ab4ff"
+                        : "";
 
-            } else {
+            });
 
-                body.style.background = "#ffffff";
-                body.style.color = "#222222";
-
-                doc.querySelectorAll("a").forEach(a => {
-
-                    a.style.color = "";
-
-                });
-
-            }
-
-        } catch (e) {
-
-            console.error(e);
-
-        }
+        } catch (e) {}
 
     }
 

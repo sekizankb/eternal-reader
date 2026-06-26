@@ -27,8 +27,13 @@ const Reader = {
 
         if (index < 0) return;
         if (index >= this.chapters.length) return;
-
         if (this.currentIndex === index) return;
+
+        if (typeof ReaderUI !== "undefined") {
+
+            ReaderUI.show();
+
+        }
 
         this.currentIndex = index;
 
@@ -62,7 +67,7 @@ const Reader = {
 
         const body = doc.body;
 
-        body.style.paddingBottom = "140px";
+        body.style.paddingBottom = "100px";
         body.style.fontSize = Storage.getFont() + "px";
         body.style.lineHeight = "2";
         body.style.maxWidth = "900px";
@@ -75,10 +80,10 @@ const Reader = {
 
         const win = this.iframe.contentWindow;
 
-        win.scrollTo(
-            0,
-            Storage.getScroll(chapter.file)
-        );
+        win.scrollTo({
+            top: Storage.getScroll(chapter.file),
+            behavior: "instant"
+        });
 
         if (this.scrollHandler) {
 
@@ -101,7 +106,9 @@ const Reader = {
         win.addEventListener(
             "scroll",
             this.scrollHandler,
-            { passive: true }
+            {
+                passive: true
+            }
         );
 
         if (typeof ReaderUI !== "undefined") {

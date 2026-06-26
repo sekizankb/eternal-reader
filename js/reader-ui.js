@@ -2,58 +2,76 @@ const ReaderUI = {
 
     topbar: null,
     menu: null,
-    reader: null,
 
-    lastY: 0,
     hidden: false,
+    win: null,
 
     init() {
 
         this.topbar = document.querySelector(".topbar");
         this.menu = document.getElementById("menuButton");
-        this.reader = document.getElementById("reader");
 
     },
 
     bind(win) {
 
-        this.lastY = win.scrollY;
+        this.win = win;
+
+        this.show();
+
+        if (this._pointer) {
+
+            win.removeEventListener(
+                "pointerup",
+                this._pointer
+            );
+
+        }
+
+        this._pointer = (e) => {
+
+            if (e.button !== 0) return;
+
+            if (
+                e.target.closest("a") ||
+                e.target.closest("button") ||
+                e.target.closest("input") ||
+                e.target.closest("textarea")
+            ) return;
+
+            if (
+                document
+                    .getElementById("sidebar")
+                    ?.classList
+                    .contains("open")
+            ) return;
+
+            if (
+                document
+                    .getElementById("settingsPanel")
+                    ?.classList
+                    .contains("show")
+            ) return;
+
+            this.toggle();
+
+        };
 
         win.addEventListener(
-            "scroll",
-            () => this.onScroll(win),
-            { passive: true }
+            "pointerup",
+            this._pointer,
+            {
+                passive: true
+            }
         );
 
     },
 
-    onScroll(win) {
+    toggle() {
 
-        const y = win.scrollY;
-
-        if (y < 40) {
-
-            this.show();
-
-            this.lastY = y;
-
-            return;
-
-        }
-
-        if (y > this.lastY + 12) {
-
-            this.hide();
-
-        }
-
-        else if (y < this.lastY - 12) {
-
-            this.show();
-
-        }
-
-        this.lastY = y;
+        this.hidden
+            ? this.show()
+            : this.hide();
 
     },
 
